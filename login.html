@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>بوابة الوصول الإداري | مدرسة البقعة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        body { background: #020617; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Cairo'; overflow: hidden; }
+        .login-box { background: #0f172a; padding: 50px; border-radius: 40px; box-shadow: 0 0 100px rgba(212,175,55,0.1); width: 100%; max-width: 420px; text-align: center; border: 1px solid #1e293b; }
+        .logo { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #d4af37; margin-bottom: 20px; }
+        h1 { color: white; font-size: 1.8rem; margin-bottom: 10px; }
+        p { color: #64748b; margin-bottom: 30px; font-size: 0.9rem; }
+        input { width: 100%; padding: 18px; background: #020617; border: 2px solid #1e293b; border-radius: 15px; color: white; text-align: center; font-size: 1.2rem; margin-bottom: 20px; outline: none; transition: 0.3s; }
+        input:focus { border-color: #d4af37; }
+        button { width: 100%; padding: 18px; border-radius: 15px; border: none; background: #d4af37; color: #020617; font-weight: 900; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+        button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(212,175,55,0.3); }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <img src="logo.jpg" class="logo">
+        <h1>دخول الإدارة</h1>
+        <p>نظام التشفير المركزي - مدرسة البقعة</p>
+        <input type="password" id="p" placeholder="رمز الدخول ">
+        <button onclick="auth()">فتح النظام</button>
+    </div>
+
+    <script>
+        function auth() {
+            const pass = document.getElementById('p').value;
+            if(pass === "BaqaaAdmin2026") {
+                sessionStorage.setItem('secureToken', 'Baqaa_Auth_Success_99');
+                window.location.href = "secret_admin_2026.html";
+            } else {
+                alert("رمز الدخول غير صحيح!");
+            }
+        }
+        document.onkeydown = e => { if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 73)) return false; };
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+    <script>
+    // 1. منع الكليك يمين
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // 2. منع الاختصارات القاتلة (F12, Ctrl+U, Ctrl+Shift+I, Win+U)
+    document.onkeydown = function(e) {
+        if (e.keyCode == 123 || 
+            (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) || 
+            (e.ctrlKey && e.keyCode == 85) || 
+            (e.metaKey && e.keyCode == 85)) {
+            return false;
+        }
+    };
+
+    // 3. منع فحص العنصر من البحث (Detect Inspect Element)
+    setInterval(function() {
+        if (window.outerHeight - window.innerHeight > 160 || window.outerWidth - window.innerWidth > 160) {
+            document.body.innerHTML = "<div style='background:#020617; color:#d4af37; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:Cairo; text-align:center;'><h1>⚠️ تنبيه أمني</h1><p>محاولة الدخول لأدوات المطورين محظورة.<br>تم تسجيل عنوانك البريدي لغايات الحماية.</p></div>";
+        }
+    }, 500);
+</script>
+</body>
+</html>

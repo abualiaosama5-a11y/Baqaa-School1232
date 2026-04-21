@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم الإرشاد | مدرسة البقعة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --p: #0f172a; --teal: #14b8a6; --bg: #f0fdfa; }
+        body { font-family: 'Cairo'; background: var(--bg); margin: 0; }
+        .header { background: var(--teal); color: white; padding: 50px 8%; text-align: center; }
+        .form-card { max-width: 800px; margin: -30px auto 50px; background: white; padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 20px; }
+        label { font-weight: 700; display: block; margin-bottom: 8px; }
+        input, select, textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 12px; font-family: 'Cairo'; outline: none; }
+        .submit-btn { width: 100%; padding: 15px; background: var(--teal); color: white; border: none; border-radius: 12px; font-weight: 900; cursor: pointer; }
+        
+        @media (max-width: 768px) { .form-card { margin: 10px; padding: 20px; } }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="header">
+        <h1>حجز موعد إرشاد تربوي</h1>
+        <p>خصوصيتك تهمنا، املأ البيانات وسنتواصل معك</p>
+    </div>
+
+    <div class="form-card">
+        <form id="bookingForm">
+            <div class="form-group">
+                <label>اسم الطالب الرباعي:</label>
+                <input type="text" id="studentName" required>
+            </div>
+            <div class="form-group">
+                <label>الصف الدراسي:</label>
+                <select id="grade" required onchange="updateTracks()">
+                    <option value="">اختر صفك</option>
+                    <option value="عاشر">عاشر</option>
+                    <option value="أول ثانوي">أول ثانوي</option>
+                    <option value="توجيهي">توجيهي</option>
+                </select>
+            </div>
+            <div id="trackArea" class="form-group" style="display:none;">
+                <label>المسار والتخصص:</label>
+                <select id="track" required></select>
+            </div>
+            <div class="form-group">
+                <label>رسالتك للمرشد (صندوق الطالب):</label>
+                <textarea id="studentMsg" rows="5" placeholder="اكتب هنا ما تريد إخباره للمرشد..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">إرسال الطلب الآن ✅</button>
+        </form>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
+    <script>
+        firebase.initializeApp({
+            apiKey: "AIzaSyDVMIh3uov0-TN4zOyQ3yfScbH2hy31xDA",
+            authDomain: "baqaasystem.firebaseapp.com",
+            databaseURL: "https://baqaasystem-default-rtdb.firebaseio.com/",
+            projectId: "baqaasystem"
+        });
+        const db = firebase.database();
+
+        function updateTracks() {
+            const g = document.getElementById('grade').value;
+            const area = document.getElementById('trackArea');
+            const select = document.getElementById('track');
+            area.style.display = "block";
+            if(g === "عاشر") {
+                select.innerHTML = '<option value="BTEC هندسة">BTEC هندسة</option><option value="BTEC IT">BTEC IT</option><option value="BTEC إدارة">BTEC إدارة</option>';
+            } else {
+                let opts = '<option value="BTEC هندسة">BTEC هندسة</option>';
+                for(let i=1; i<=14; i++) opts += `<option value="أكاديمي شعبة ${i}">أكاديمي شعبة ${i}</option>`;
+                select.innerHTML = opts;
+            }
+        }
+
+        document.getElementById('bookingForm').onsubmit = e => {
+            e.preventDefault();
+            const data = {
+                studentName: document.getElementById('studentName').value,
+                grade: document.getElementById('grade').value,
+                track: document.getElementById('track').value,
+                message: document.getElementById('studentMsg').value,
+                date: new Date().toLocaleString()
+            };
+            db.ref('appointments').push(data).then(() => { alert("تم الإرسال!"); location.reload(); });
+        };
+        document.onkeydown = e => { if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 73)) return false; };
+    </script>
+</body>
+</html>
